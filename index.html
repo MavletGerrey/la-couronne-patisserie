@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Couronne — Элитная Кондитерская</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --cream:      #FDFAF5;
+  --beige:      #F5EDD8;
+  --beige-mid:  #EAD9BE;
+  --beige-dark: #D9C9A8;
+  --gold:       #C9A84C;
+  --gold-light: #E8CC78;
+  --gold-dark:  #9A7830;
+  --brown:      #4A3220;
+  --brown-lt:   #7A5C40;
+  --text-lt:    #8A6A50;
+}
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--brown);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 18px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 60px;
+  background: rgba(253,250,245,0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--beige-mid);
+}
+.nav-logo { font-family:'Playfair Display',serif; font-size:20px; letter-spacing:4px; text-transform:uppercase; color:var(--gold-dark); }
+.nav-logo span { color:var(--gold); }
+nav ul { list-style:none; display:flex; gap:40px; }
+nav a { text-decoration:none; color:var(--brown-lt); font-size:13px; letter-spacing:2px; text-transform:uppercase; font-weight:500; transition:color .3s; }
+nav a:hover { color:var(--gold); }
+
+/* HERO */
+.hero {
+  min-height:100vh; display:flex; flex-direction:column;
+  align-items:center; justify-content:center;
+  text-align:center; padding:120px 40px 80px;
+  position:relative; overflow:hidden;
+  background:linear-gradient(155deg,#FDFAF5 0%,#F5EDD8 55%,#EAD9BE 100%);
+}
+.hero::before,.hero::after {
+  content:''; position:absolute; top:0; bottom:0; width:1px;
+  background:linear-gradient(to bottom,transparent 10%,var(--gold-light) 50%,transparent 90%);
+}
+.hero::before { left:14%; } .hero::after { right:14%; }
+.corner { position:absolute; width:70px; height:70px; }
+.corner.tl { top:28px;left:28px; border-top:1px solid var(--gold-light); border-left:1px solid var(--gold-light); }
+.corner.tr { top:28px;right:28px; border-top:1px solid var(--gold-light); border-right:1px solid var(--gold-light); }
+.corner.bl { bottom:28px;left:28px; border-bottom:1px solid var(--gold-light); border-left:1px solid var(--gold-light); }
+.corner.br { bottom:28px;right:28px; border-bottom:1px solid var(--gold-light); border-right:1px solid var(--gold-light); }
+.hero-tag { font-size:12px; letter-spacing:6px; text-transform:uppercase; color:var(--gold); margin-bottom:28px; display:flex; align-items:center; gap:18px; }
+.hero-tag::before,.hero-tag::after { content:''; width:55px; height:1px; background:var(--gold-light); }
+.hero h1 { font-family:'Playfair Display',serif; font-size:clamp(52px,9vw,100px); font-weight:400; line-height:1.1; color:var(--brown); margin-bottom:16px; }
+.hero h1 em { font-style:italic; color:var(--gold-dark); }
+.hero-sub { font-size:18px; color:var(--brown-lt); font-weight:300; letter-spacing:1px; margin-bottom:50px; max-width:480px; }
+.hero-floats { position:absolute; inset:0; pointer-events:none; z-index:0; }
+.hf { position:absolute; opacity:.07; animation:float 6s ease-in-out infinite; }
+.hf:nth-child(1){top:12%;left:7%;animation-delay:0s;}
+.hf:nth-child(2){top:68%;left:5%;animation-delay:1.2s;}
+.hf:nth-child(3){top:18%;right:7%;animation-delay:.6s;}
+.hf:nth-child(4){top:62%;right:6%;animation-delay:1.8s;}
+@keyframes float { 0%,100%{transform:translateY(0) rotate(-3deg);} 50%{transform:translateY(-16px) rotate(3deg);} }
+.btn { display:inline-block; padding:16px 52px; border:1px solid var(--gold); color:var(--gold-dark); text-decoration:none; font-size:13px; letter-spacing:3px; text-transform:uppercase; font-family:'Cormorant Garamond',serif; font-weight:500; transition:all .4s; background:transparent; cursor:pointer; position:relative; z-index:1; }
+.btn:hover { background:var(--gold); color:var(--cream); }
+
+/* LABELS */
+.s-label { font-size:12px; letter-spacing:5px; text-transform:uppercase; color:var(--gold); margin-bottom:14px; display:flex; align-items:center; justify-content:center; gap:14px; }
+.s-label::before,.s-label::after { content:''; width:38px; height:1px; background:var(--gold-light); }
+.s-title { font-family:'Playfair Display',serif; font-size:clamp(30px,4vw,52px); font-weight:400; color:var(--brown); }
+.s-title em { font-style:italic; color:var(--gold-dark); }
+.s-hint { color:var(--text-lt); font-size:14px; letter-spacing:1px; margin-top:10px; }
+
+/* DESSERTS */
+.desserts { padding:100px 60px; background:var(--cream); }
+.desserts-header { text-align:center; margin-bottom:64px; }
+.grid { display:grid; grid-template-columns:repeat(3,1fr); gap:36px; max-width:1100px; margin:0 auto; }
+
+/* 3D CARD */
+.card-wrap { perspective:1100px; height:480px; cursor:pointer; }
+.card { width:100%; height:100%; position:relative; transform-style:preserve-3d; transition:transform .7s cubic-bezier(.4,0,.2,1); will-change:transform; }
+.face { position:absolute; inset:0; backface-visibility:hidden; border:1px solid var(--beige-mid); display:flex; flex-direction:column; align-items:stretch; overflow:hidden; }
+.face::before { content:''; position:absolute; inset:9px; border:1px solid var(--gold-light); opacity:.45; pointer-events:none; z-index:2; }
+.face::after { content:''; position:absolute; top:-60%;left:-60%; width:220%;height:220%; background:linear-gradient(45deg,transparent 35%,rgba(201,168,76,.09) 50%,transparent 65%); transform:translateX(-100%); transition:transform .9s ease; pointer-events:none; z-index:2; }
+.card-wrap:hover .face::after { transform:translateX(100%); }
+.front { background:var(--beige); }
+.back { transform:rotateY(180deg); background:linear-gradient(145deg,var(--beige) 0%,var(--beige-mid) 100%); justify-content:space-between; text-align:center; padding:28px 22px; align-items:center; }
+
+/* PHOTO */
+.dessert-photo { width:100%; height:270px; object-fit:cover; display:block; transition:transform .5s ease; }
+.card-wrap:hover .dessert-photo { transform:scale(1.06); }
+.card-info { padding:18px 20px 20px; background:linear-gradient(to bottom,var(--beige),#fff); flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+
+.d-name { font-family:'Playfair Display',serif; font-size:19px; font-weight:600; color:var(--brown); margin-bottom:3px; text-align:center; }
+.d-fr { font-size:11px; color:var(--gold); letter-spacing:2px; text-transform:uppercase; margin-bottom:10px; }
+.d-price { font-size:21px; color:var(--gold-dark); font-weight:500; letter-spacing:1px; }
+.d-price::after { content:' ₽'; }
+.b-name { font-family:'Playfair Display',serif; font-size:20px; color:var(--brown); margin-bottom:10px; }
+.b-desc { font-size:14px; color:var(--brown-lt); line-height:1.85; font-weight:300; }
+.b-ing-label { font-size:11px; letter-spacing:2px; color:var(--gold); text-transform:uppercase; margin:12px 0 5px; }
+.b-ing { font-size:12px; color:var(--brown-lt); line-height:1.7; }
+.hint { position:absolute; bottom:12px; right:14px; font-size:11px; letter-spacing:1px; color:var(--gold); text-transform:uppercase; opacity:0; transition:opacity .3s; }
+.card-wrap:hover .hint { opacity:1; }
+
+/* DIVIDER */
+.divider { display:flex; align-items:center; justify-content:center; gap:20px; padding:50px 0; color:var(--gold); font-size:22px; }
+.divider::before,.divider::after { content:''; height:1px; width:90px; background:linear-gradient(to right,transparent,var(--gold-light),transparent); }
+
+/* ABOUT */
+.about { padding:100px 60px; background:linear-gradient(to bottom,var(--cream),var(--beige)); }
+.about-inner { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.about-text .s-label { justify-content:flex-start; }
+.about-text h2 { font-family:'Playfair Display',serif; font-size:40px; font-weight:400; color:var(--brown); line-height:1.3; margin:16px 0 24px; }
+.about-text h2 em { font-style:italic; color:var(--gold-dark); }
+.about-text p { color:var(--brown-lt); font-weight:300; margin-bottom:14px; }
+.stats { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+.stat { text-align:center; padding:28px 16px; border:1px solid var(--beige-mid); background:#fff; transition:border-color .3s,transform .3s; }
+.stat:hover { border-color:var(--gold-light); transform:translateY(-4px); }
+.stat-n { font-family:'Playfair Display',serif; font-size:46px; color:var(--gold); font-weight:400; line-height:1; margin-bottom:8px; }
+.stat-l { font-size:12px; letter-spacing:1px; color:var(--text-lt); text-transform:uppercase; }
+
+/* ORDER */
+.order { padding:100px 60px; background:var(--beige); text-align:center; }
+.order-form { max-width:560px; margin:50px auto 0; display:flex; flex-direction:column; gap:18px; }
+.fi { padding:16px 24px; border:1px solid var(--beige-mid); background:rgba(253,250,245,.8); font-family:'Cormorant Garamond',serif; font-size:17px; color:var(--brown); outline:none; transition:border-color .3s; }
+.fi:focus { border-color:var(--gold); }
+.fi::placeholder { color:var(--text-lt); }
+textarea.fi { resize:none; height:120px; }
+#ok { display:none; margin-top:30px; color:var(--gold-dark); font-family:'Playfair Display',serif; font-size:20px; font-style:italic; }
+
+/* FOOTER */
+footer { background:var(--brown); color:rgba(253,250,245,.55); text-align:center; padding:55px 40px; }
+.f-logo { font-family:'Playfair Display',serif; font-size:26px; color:var(--gold); letter-spacing:5px; text-transform:uppercase; margin-bottom:20px; }
+.f-line { width:56px; height:1px; background:var(--gold-dark); margin:20px auto; }
+footer p { font-size:14px; line-height:2.1; }
+footer small { font-size:12px; opacity:.35; }
+
+/* REVEAL */
+.reveal { opacity:0; transform:translateY(28px); transition:opacity .8s ease,transform .8s ease; }
+.reveal.on { opacity:1; transform:translateY(0); }
+
+@media(max-width:900px){ .grid{grid-template-columns:repeat(2,1fr);} .about-inner{grid-template-columns:1fr;gap:40px;} nav{padding:14px 22px;} nav ul{gap:22px;} }
+@media(max-width:600px){ .grid{grid-template-columns:1fr;} .desserts,.order,.about{padding:60px 20px;} }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">La <span>Couronne</span></div>
+  <ul>
+    <li><a href="#desserts">Меню</a></li>
+    <li><a href="#about">О нас</a></li>
+    <li><a href="#order">Заказать</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-floats">
+    <!-- tiny floating cake silhouettes -->
+    <svg class="hf" width="80" height="80" viewBox="0 0 80 80"><ellipse cx="40" cy="60" rx="30" ry="5" fill="#c9a84c"/><rect x="14" y="38" width="52" height="22" rx="2" fill="#c9a84c"/><rect x="22" y="20" width="36" height="19" rx="2" fill="#c9a84c"/><path d="M40 19 Q46 12 40 5 Q34 12 40 19Z" fill="#c9a84c"/></svg>
+    <svg class="hf" width="70" height="50" viewBox="0 0 70 50"><ellipse cx="35" cy="14" rx="30" ry="6" fill="#c9a84c"/><rect x="5" y="14" width="60" height="28" rx="3" fill="#c9a84c"/></svg>
+    <svg class="hf" width="90" height="55" viewBox="0 0 90 55"><rect x="8" y="20" width="74" height="28" rx="14" fill="#c9a84c"/><ellipse cx="45" cy="20" rx="37" ry="7" fill="#9a7830"/></svg>
+    <svg class="hf" width="60" height="60" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#c9a84c"/><circle cx="30" cy="30" r="18" fill="#9a7830"/><circle cx="30" cy="30" r="10" fill="#c9a84c"/></svg>
+  </div>
+  <div class="corner tl"></div><div class="corner tr"></div>
+  <div class="corner bl"></div><div class="corner br"></div>
+  <div class="hero-tag">Haute Pâtisserie depuis 2010</div>
+  <h1>Искусство<br><em>вкуса</em></h1>
+  <p class="hero-sub">Элитная кондитерская, где каждый десерт — маленький шедевр</p>
+  <a href="#desserts" class="btn">Открыть меню</a>
+</section>
+
+<!-- DESSERTS -->
+<section class="desserts" id="desserts">
+  <div class="desserts-header reveal">
+    <div class="s-label">Наше меню</div>
+    <div class="s-title">Авторские <em>десерты</em></div>
+    <div class="s-hint">Нажмите на карточку — она перевернётся</div>
+  </div>
+
+  <div class="grid">
+
+    <!-- ═══ CARD 1 : ТОРТ ═══ -->
+    <div class="card-wrap reveal">
+      <div class="card">
+        <div class="face front">
+          <img class="dessert-photo" src="https://images.unsplash.com/photo-1584158531321-2a1fefff2e51?auto=format&fit=crop&w=600&h=540&q=85" alt="Белая Роза">
+          <div class="card-info">
+            <div class="d-name">Белая Роза</div>
+            <div class="d-fr">Gâteau Rose Blanche</div>
+            <div class="d-price">3 200</div>
+          </div>
+          <div class="hint">Нажмите ↻</div>
+        </div>
+        <div class="face back">
+          <div class="b-name">Белая Роза</div>
+          <p class="b-desc">Нежнейший ванильный мусс на основе белого бельгийского шоколада с лепестками роз и хрустящим пралине</p>
+          <div class="b-ing-label">Состав</div>
+          <p class="b-ing">Белый шоколад · Ваниль Bourbon<br>Лепестки роз · Пралине · Бисквит</p>
+          <a href="#order" class="btn" style="font-size:12px;padding:12px 28px;margin-top:14px;">Заказать</a>
+          <div class="hint">Закрыть ✕</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ CARD 2 : ТАРТ ═══ -->
+    <div class="card-wrap reveal" style="transition-delay:.1s">
+      <div class="card">
+        <div class="face front">
+          <img class="dessert-photo" src="https://images.unsplash.com/photo-1574198998217-deedebc22a4a?auto=format&fit=crop&w=600&h=540&q=85" alt="Малиновый Тарт">
+          <div class="card-info">
+            <div class="d-name">Малиновый Тарт</div>
+            <div class="d-fr">Tarte Framboise</div>
+            <div class="d-price">890</div>
+          </div>
+          <div class="hint">Нажмите ↻</div>
+        </div>
+        <div class="face back">
+          <div class="b-name">Малиновый Тарт</div>
+          <p class="b-desc">Хрустящая сабле-основа с кремом из свежей малины и ванильным кремё, украшенная зеркальной глазурью</p>
+          <div class="b-ing-label">Состав</div>
+          <p class="b-ing">Сабле · Малина · Кремё ваниль<br>Зеркальная глазурь · Свежие ягоды</p>
+          <a href="#order" class="btn" style="font-size:12px;padding:12px 28px;margin-top:14px;">Заказать</a>
+          <div class="hint">Закрыть ✕</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ CARD 3 : ЭКЛЕР ═══ -->
+    <div class="card-wrap reveal" style="transition-delay:.2s">
+      <div class="card">
+        <div class="face front">
+          <img class="dessert-photo" src="https://images.unsplash.com/photo-1774119657163-6a03af5f96d2?auto=format&fit=crop&w=600&h=540&q=85" alt="Шоколадный Эклер">
+          <div class="card-info">
+            <div class="d-name">Шоколадный Эклер</div>
+            <div class="d-fr">Éclair au Chocolat</div>
+            <div class="d-price">450</div>
+          </div>
+          <div class="hint">Нажмите ↻</div>
+        </div>
+        <div class="face back">
+          <div class="b-name">Шоколадный Эклер</div>
+          <p class="b-desc">Воздушное заварное тесто наполнено кремом из тёмного шоколада 70% с сусальным золотом</p>
+          <div class="b-ing-label">Состав</div>
+          <p class="b-ing">Заварное тесто · Шоколад Valrhona<br>Сливки · Глазурь · Сусальное золото</p>
+          <a href="#order" class="btn" style="font-size:12px;padding:12px 28px;margin-top:14px;">Заказать</a>
+          <div class="hint">Закрыть ✕</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ CARD 4 : ТРЮФЕЛЬ ═══ -->
+    <div class="card-wrap reveal" style="transition-delay:.05s">
+      <div class="card">
+        <div class="face front">
+          <img class="dessert-photo" src="https://images.unsplash.com/photo-1582493255270-b3844e2a63c8?auto=format&fit=crop&w=600&h=540&q=85" alt="Трюфель Ганаш">
+          <div class="card-info">
+            <div class="d-name">Трюфель Ганаш</div>
+            <div class="d-fr">Truffe au Ganache</div>
+            <div class="d-price">280</div>
+          </div>
+          <div class="hint">Нажмите ↻</div>
+        </div>
+        <div class="face back">
+          <div class="b-name">Трюфель Ганаш</div>
+          <p class="b-desc">Бельгийский шоколад Valrhona, ганаш с морской солью и трюфельным маслом, в обсыпке какао Barry</p>
+          <div class="b-ing-label">Состав</div>
+          <p class="b-ing">Шоколад Valrhona · Сливки<br>Морская соль · Какао Barry</p>
+          <a href="#order" class="btn" style="font-size:12px;padding:12px 28px;margin-top:14px;">Заказать</a>
+          <div class="hint">Закрыть ✕</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ CARD 5 : МАКАРОН ═══ -->
+    <div class="card-wrap reveal" style="transition-delay:.15s">
+      <div class="card">
+        <div class="face front">
+          <img class="dessert-photo" src="https://images.unsplash.com/photo-1544804260-d13d596e97d6?auto=format&fit=crop&w=600&h=540&q=85" alt="Золотой Макарон">
+          <div class="card-info">
+            <div class="d-name">Золотой Макарон</div>
+            <div class="d-fr">Macaron Doré</div>
+            <div class="d-price">320</div>
+          </div>
+          <div class="hint">Нажмите ↻</div>
+        </div>
+        <div class="face back">
+          <div class="b-name">Золотой Макарон</div>
+          <p class="b-desc">Воздушные миндальные коржи с ванильной карамелью, украшенные пищевым золотом 23K</p>
+          <div class="b-ing-label">Состав</div>
+          <p class="b-ing">Миндальная мука · Меренга<br>Ваниль · Карамель · Золото 23K</p>
+          <a href="#order" class="btn" style="font-size:12px;padding:12px 28px;margin-top:14px;">Заказать</a>
+          <div class="hint">Закрыть ✕</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ CARD 6 : ПАННА-КОТТА ═══ -->
+    <div class="card-wrap reveal" style="transition-delay:.25s">
+      <div class="card">
+        <div class="face front">
+          <img class="dessert-photo" src="https://images.unsplash.com/photo-1613505411792-208b15f862b0?auto=format&fit=crop&w=600&h=540&q=85" alt="Панна-Котта">
+          <div class="card-info">
+            <div class="d-name">Панна-Котта</div>
+            <div class="d-fr">Panna Cotta Mango</div>
+            <div class="d-price">560</div>
+          </div>
+          <div class="hint">Нажмите ↻</div>
+        </div>
+        <div class="face back">
+          <div class="b-name">Панна-Котта</div>
+          <p class="b-desc">Итальянский шёлковый крем из натуральных сливок с соусом из манго Alphonso и цветами эдельвейса</p>
+          <div class="b-ing-label">Состав</div>
+          <p class="b-ing">Сливки 33% · Ваниль Tahiti<br>Манго Alphonso · Цветы эдельвейса</p>
+          <a href="#order" class="btn" style="font-size:12px;padding:12px 28px;margin-top:14px;">Заказать</a>
+          <div class="hint">Закрыть ✕</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="divider">✦</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-text reveal">
+      <div class="s-label">О кондитерской</div>
+      <h2>Традиции <em>французской</em> школы</h2>
+      <p>С 2010 года мы создаём десерты, вдохновлённые традициями haute pâtisserie — высокого кондитерского искусства Франции.</p>
+      <p>Каждое изделие создаётся вручную из отборных ингредиентов: шоколада Valrhona, ванили из Таити, сливочного масла из Нормандии.</p>
+      <a href="#order" class="btn" style="margin-top:24px;display:inline-block;">Сделать заказ</a>
+    </div>
+    <div class="stats reveal" style="transition-delay:.2s">
+      <div class="stat"><div class="stat-n">14</div><div class="stat-l">лет опыта</div></div>
+      <div class="stat"><div class="stat-n">200+</div><div class="stat-l">рецептов</div></div>
+      <div class="stat"><div class="stat-n">50K</div><div class="stat-l">клиентов</div></div>
+      <div class="stat"><div class="stat-n">★4.9</div><div class="stat-l">рейтинг</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER -->
+<section class="order" id="order">
+  <div class="reveal">
+    <div class="s-label">Контакт</div>
+    <div class="s-title">Оформить <em>заказ</em></div>
+  </div>
+  <form class="order-form reveal" onsubmit="submitOrder(event)">
+    <input  class="fi" type="text" placeholder="Ваше имя" required>
+    <input  class="fi" type="tel"  placeholder="Телефон"  required>
+    <input  class="fi" type="text" placeholder="Что хотите заказать?">
+    <textarea class="fi" placeholder="Пожелания, дата, количество…"></textarea>
+    <button type="submit" class="btn">Отправить заявку</button>
+  </form>
+  <div id="ok">Ваша заявка принята. Мы свяжемся с вами в течение часа ✦</div>
+</section>
+
+<footer>
+  <div class="f-logo">La Couronne</div>
+  <div class="f-line"></div>
+  <p>г. Москва, ул. Петровка, 12 &nbsp;·&nbsp; +7 (495) 123-45-67</p>
+  <p>Пн – Вс: 10:00 — 21:00</p>
+  <div class="f-line"></div>
+  <small>© 2024 La Couronne. Все права защищены.</small>
+</footer>
+
+<script>
+document.querySelectorAll('.card-wrap').forEach(wrap => {
+  const card = wrap.querySelector('.card');
+  let flipped = false, busy = false;
+
+  wrap.addEventListener('mousemove', e => {
+    if (flipped || busy) return;
+    const r = wrap.getBoundingClientRect();
+    const x = ((e.clientX - r.left) / r.width  - 0.5) * 2;
+    const y = ((e.clientY - r.top)  / r.height - 0.5) * 2;
+    card.style.transition = 'transform .08s linear';
+    card.style.transform = `perspective(1100px) rotateY(${x*20}deg) rotateX(${-y*13}deg) scale(1.04)`;
+  });
+
+  wrap.addEventListener('mouseleave', () => {
+    if (flipped) return;
+    card.style.transition = 'transform .6s cubic-bezier(.4,0,.2,1)';
+    card.style.transform = 'perspective(1100px) rotateY(0deg) rotateX(0deg) scale(1)';
+  });
+
+  wrap.addEventListener('click', () => {
+    if (busy) return;
+    busy = true; flipped = !flipped;
+    card.style.transition = 'transform .7s cubic-bezier(.4,0,.2,1)';
+    card.style.transform = flipped
+      ? 'perspective(1100px) rotateY(180deg)'
+      : 'perspective(1100px) rotateY(0deg)';
+    setTimeout(() => busy = false, 700);
+  });
+});
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+function submitOrder(e) {
+  e.preventDefault();
+  e.target.style.display = 'none';
+  document.getElementById('ok').style.display = 'block';
+}
+</script>
+</body>
+</html>
